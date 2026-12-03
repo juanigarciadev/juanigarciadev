@@ -1,0 +1,71 @@
+{
+ "repos": {
+  "AfterTheShock/burpocalypse-game": {
+   "stars": 0,
+   "add": 77012,
+   "del": 4314
+  },
+  "AfterTheShock/sarcophagus-odyssey-game": {
+   "stars": 0,
+   "add": 45725,
+   "del": 6628
+  },
+  "juanigarciadev/53555": {
+   "stars": 0,
+   "add": 4976,
+   "del": 922
+  },
+  "juanigarciadev/BlossomUI": {
+   "stars": 2,
+   "add": 37975,
+   "del": 15654
+  },
+  "juanigarciadev/CodeSprout": {
+   "stars": 0,
+   "add": 8963,
+   "del": 5424
+  },
+  "juanigarciadev/PP-TP1-53555": {
+   "stars": 0,
+   "add": 1548,
+   "del": 384
+  },
+  "juanigarciadev/PP-TP2-53555": {
+   "stars": 0,
+   "add": 1426,
+   "del": 610
+  },
+  "juanigarciadev/TODOTECH": {
+   "stars": 2,
+   "add": 857405,
+   "del": 845487
+  },
+  "juanigarciadev/antlr-calculator": {
+   "stars": 0,
+   "add": 2459,
+   "del": 32
+  },
+  "juanigarciadev/impuestAR": {
+   "stars": 1,
+   "add": 6968,
+   "del": 1319
+  },
+  "juanigarciadev/juanigarciadev": {
+   "stars": 1,
+   "add": 755,
+   "del": 416
+  },
+  "juanigarciadev/portfolio": {
+   "stars": 1,
+   "add": 5174,
+   "del": 2430
+  },
+  "juanigarciadev/stickit": {
+   "stars": 0,
+   "add": 5124,
+   "del": 112
+  }
+ },
+ "commits": 4640,
+ "contributed": 1
+}
