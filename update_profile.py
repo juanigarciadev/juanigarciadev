@@ -3,6 +3,7 @@
 Runs daily via GitHub Actions. Stdlib only, no dependencies.
 """
 import calendar
+import hashlib
 import html
 import json
 import os
@@ -97,6 +98,24 @@ def age(b, t):
     return years, months, days
 
 
+LEDGER = "stats.json"  # permanent record: repos we lose access to keep their last known numbers
+
+
+def load_ledger():
+    try:
+        with open(LEDGER, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {"repos": {}, "commits": 0, "contributed": 0}
+
+
+def ledger_key(n):
+    # the repo is public: private repo / employer org names must never be written to it
+    if not n["isPrivate"]:
+        return n["nameWithOwner"]
+    return "private:" + hashlib.sha256(n["nameWithOwner"].encode()).hexdigest()[:12]
+
+
 def fetch_stats():
     yr_aliases = "\n".join(
         f'y{y}: contributionsCollection(from: "{y}-01-01T00:00:00Z", to: "{y + 1}-01-01T00:00:00Z")'
@@ -104,33 +123,44 @@ def fetch_stats():
         for y in range(JOINED_YEAR, datetime.now(timezone.utc).year + 1)
     )
     contrib = graphql(f'query {{ user(login: "{USER}") {{ {yr_aliases} }} }}')["user"]
-    commits = sum(
-        v["totalCommitContributions"] + v["restrictedContributionsCount"]
-        for v in contrib.values()
-    )
+    commits = sum(v["totalCommitContributions"] + v["restrictedContributionsCount"] for v in contrib.values())
+    # shortcut: first 100 repos only, upgrade by paginating if you pass 100
     u = graphql(f"""
     query {{
       user(login: "{USER}") {{
         id
         followers {{ totalCount }}
-        repositories(first: 100, ownerAffiliations: OWNER) {{
-          totalCount
-          nodes {{ name stargazerCount isFork }}
+        repositories(first: 100, ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]) {{
+          nodes {{ nameWithOwner stargazerCount isFork isPrivate owner {{ login }} }}
         }}
         repositoriesContributedTo(first: 1, contributionTypes: [COMMIT, PULL_REQUEST, REPOSITORY]) {{
           totalCount
         }}
       }}
     }}""", token=PRIV_TOKEN)["user"]
-    stats = {
-        "followers": u["followers"]["totalCount"],
-        "repos": u["repositories"]["totalCount"],
-        "contributed": u["repositoriesContributedTo"]["totalCount"],
-        "stars": sum(n["stargazerCount"] for n in u["repositories"]["nodes"]),
-        "commits": commits,
-    }
-    stats.update(loc([n["name"] for n in u["repositories"]["nodes"] if not n["isFork"]], u["id"]))
-    return stats
+    old = load_ledger()
+    repos = old["repos"]
+    for n in u["repositories"]["nodes"]:
+        key = ledger_key(n)
+        prev = repos.get(key, {})
+        entry = {"stars": n["stargazerCount"] if n["owner"]["login"] == USER else 0,
+                 "add": prev.get("add", 0), "del": prev.get("del", 0)}
+        if not n["isFork"]:
+            try:
+                entry["add"], entry["del"] = loc_repo(n["nameWithOwner"], u["id"])
+            except Exception as e:
+                print(f"loc failed, keeping previous numbers: {e}")
+        repos[key] = entry
+    # counts only ever grow: losing org access must not shrink them
+    new = {"repos": dict(sorted(repos.items())), "commits": max(commits, old["commits"]),
+           "contributed": max(u["repositoriesContributedTo"]["totalCount"], old["contributed"])}
+    with open(LEDGER, "w", encoding="utf-8") as f:
+        json.dump(new, f, indent=1)
+    add = sum(r["add"] for r in repos.values())
+    rem = sum(r["del"] for r in repos.values())
+    return {"followers": u["followers"]["totalCount"], "repos": len(repos), "contributed": new["contributed"],
+            "stars": sum(r["stars"] for r in repos.values()), "commits": new["commits"],
+            "loc_add": add, "loc_del": rem, "loc": add - rem}
 
 
 LOC_QUERY = """
@@ -157,39 +187,36 @@ def skipped(path):
     return path.endswith(SKIP_EXT) or path.rsplit("/", 1)[-1] in SKIP_NAMES or any(f"/{d}" in f"/{path}" for d in SKIP_DIRS)
 
 
-def generated_lines(repo, oid):
+def generated_lines(nwo, oid):
     # shortcut: REST lists max 300 files per commit, upgrade by paginating if commits that big matter
-    _, c = gh(f"https://api.github.com/repos/{USER}/{repo}/commits/{oid}", token=PRIV_TOKEN, method="GET")
+    _, c = gh(f"https://api.github.com/repos/{nwo}/commits/{oid}", token=PRIV_TOKEN, method="GET")
     f = [x for x in c.get("files", []) if skipped(x["filename"])]
     return sum(x["additions"] for x in f), sum(x["deletions"] for x in f)
 
 
-def loc(repo_names, user_id):
+def loc_repo(nwo, user_id):
+    owner, name = nwo.split("/")
     add = rem = 0
-    for name in repo_names:
-        cursor = None
-        try:
-            while True:
-                ref = graphql(LOC_QUERY, {"owner": USER, "name": name, "id": user_id, "cursor": cursor}, token=PRIV_TOKEN)["repository"]["defaultBranchRef"]
-                if ref is None:
-                    break  # empty repo
-                h = ref["target"]["history"]
-                for n in h["nodes"]:
-                    a, d = n["additions"], n["deletions"]
-                    if a + d > BIG_COMMIT:
-                        try:
-                            ga, gd = generated_lines(name, n["oid"])
-                            a, d = a - ga, d - gd
-                        except Exception as e:
-                            print(f"files {name}@{n['oid'][:7]}: {e}")
-                    add += a
-                    rem += d
-                if not h["pageInfo"]["hasNextPage"]:
-                    break
-                cursor = h["pageInfo"]["endCursor"]
-        except Exception as e:
-            print(f"loc {name}: {e}")
-    return {"loc_add": add, "loc_del": rem, "loc": add - rem}
+    cursor = None
+    while True:
+        ref = graphql(LOC_QUERY, {"owner": owner, "name": name, "id": user_id, "cursor": cursor}, token=PRIV_TOKEN)["repository"]["defaultBranchRef"]
+        if ref is None:
+            break  # empty repo
+        h = ref["target"]["history"]
+        for n in h["nodes"]:
+            a, d = n["additions"], n["deletions"]
+            if a + d > BIG_COMMIT:
+                try:
+                    ga, gd = generated_lines(nwo, n["oid"])
+                    a, d = a - ga, d - gd
+                except Exception as e:
+                    print(f"files lookup failed: {e}")
+            add += a
+            rem += d
+        if not h["pageInfo"]["hasNextPage"]:
+            break
+        cursor = h["pageInfo"]["endCursor"]
+    return add, rem
 
 
 PALETTES = {
