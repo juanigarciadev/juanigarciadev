@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" font-family="Consolas, Menlo, monospace" font-size="13px">
+<rect x="0.5" y="0.5" width="999" height="499" rx="10" fill="#0d1117" stroke="#30363d"/>
+<text x="20" y="28.0" font-size="9px" fill="#8b949e" xml:space="preserve">                                 . ..        .                .       .  .      </text>
+<text x="20" y="38.4" font-size="9px" fill="#8b949e" xml:space="preserve">                                          .   .            .                .   </text>
+<text x="20" y="48.8" font-size="9px" fill="#8b949e" xml:space="preserve">   .                    .                                    .                  </text>
+<text x="20" y="59.2" font-size="9px" fill="#8b949e" xml:space="preserve">                         .                             .          . . .         </text>
+<text x="20" y="69.6" font-size="9px" fill="#8b949e" xml:space="preserve">        .         ..                             .               .       .      </text>
+<text x="20" y="80.0" font-size="9px" fill="#8b949e" xml:space="preserve">                         .                            .     . .                 </text>
+<text x="20" y="90.4" font-size="9px" fill="#8b949e" xml:space="preserve">                    .   .                     .   .               .     .      .</text>
+<text x="20" y="100.8" font-size="9px" fill="#8b949e" xml:space="preserve">.          .       .       .  .     ..-=-....          . .                 .    </text>
+<text x="20" y="111.2" font-size="9px" fill="#8b949e" xml:space="preserve">                                .:=++*########+.                                </text>
+<text x="20" y="121.60000000000001" font-size="9px" fill="#8b949e" xml:space="preserve">         .                   .:=*-+####%%%%%%%##*-        .        .     .      </text>
+<text x="20" y="132.0" font-size="9px" fill="#8b949e" xml:space="preserve">    .         .            .+#%#%%%%%%%%%%%%@%%%%*=-   .                   . .  </text>
+<text x="20" y="142.4" font-size="9px" fill="#8b949e" xml:space="preserve">     .         .  .  .    .#%%###%%%%%%%%%%#%#%@@%%#*.   .          .          .</text>
+<text x="20" y="152.8" font-size="9px" fill="#8b949e" xml:space="preserve">     .            .       *#**%%%%%#*+==-----==*@@%###.      .             . .. </text>
+<text x="20" y="163.20000000000002" font-size="9px" fill="#8b949e" xml:space="preserve">                    .    +#@@@%*+==-----------===*%@%#-   .     .  .           .</text>
+<text x="20" y="173.6" font-size="9px" fill="#8b949e" xml:space="preserve">       .     .           #@@@*+==---::::---------=#@@@-                       . </text>
+<text x="20" y="184.0" font-size="9px" fill="#8b949e" xml:space="preserve"> .                  .    -@@%+++**##*==--=+*%%#*++*@@%-               .         </text>
+<text x="20" y="194.4" font-size="9px" fill="#8b949e" xml:space="preserve">           .              %@%+**+++*##*==+*#*+***++@@%. .  .                    </text>
+<text x="20" y="204.8" font-size="9px" fill="#8b949e" xml:space="preserve">       .                  +%%%*+*##**+****++*###+*#%%=         .                </text>
+<text x="20" y="215.20000000000002" font-size="9px" fill="#8b949e" xml:space="preserve">                    .     =+*=+==+++==*--+==++++==-*+.            .             </text>
+<text x="20" y="225.6" font-size="9px" fill="#8b949e" xml:space="preserve">             .            :++==------+=-:-==----===*-                           </text>
+<text x="20" y="236.0" font-size="9px" fill="#8b949e" xml:space="preserve">        ..           .     -=+==---===+=-==+=-----==.                           </text>
+<text x="20" y="246.4" font-size="9px" fill="#8b949e" xml:space="preserve">                      .    :=*+===+===****+==+===++-       .           .        </text>
+<text x="20" y="256.8" font-size="9px" fill="#8b949e" xml:space="preserve">                     .       =++=+*#*++==++*##*=++-                   .         </text>
+<text x="20" y="267.20000000000005" font-size="9px" fill="#8b949e" xml:space="preserve">                              *++==========++=+++*   .  . .  . .           .  . </text>
+<text x="20" y="277.6" font-size="9px" fill="#8b949e" xml:space="preserve">                         ..   :**+=--=++*++=-=+**-  .          .        .    .  </text>
+<text x="20" y="288.0" font-size="9px" fill="#8b949e" xml:space="preserve">            .      .           =#**=---====-=+***:         .       .            </text>
+<text x="20" y="298.40000000000003" font-size="9px" fill="#8b949e" xml:space="preserve">                               .+#%*++=====+*##*==@@+    ..               . .   </text>
+<text x="20" y="308.8" font-size="9px" fill="#8b949e" xml:space="preserve">       .                        =+*%%##***##%#+==-#@@%+.                .       </text>
+<text x="20" y="319.2" font-size="9px" fill="#8b949e" xml:space="preserve">      ..      ..             .  -=++*#%%%%%*++===-=+%@%#=                     . </text>
+<text x="20" y="329.6" font-size="9px" fill="#8b949e" xml:space="preserve">   .                      ..   *#===++++++++===--===*@%%#%*-.              .    </text>
+<text x="20" y="340.0" font-size="9px" fill="#8b949e" xml:space="preserve">    .      .                  -@%+===+++++=====---=+%%%%%%%%%##*=:              </text>
+<text x="20" y="350.40000000000003" font-size="9px" fill="#8b949e" xml:space="preserve">                 .           =%%#++=========-----=+%%%%%%%%%%%#%%%%%%#=.     .  </text>
+<text x="20" y="360.8" font-size="9px" fill="#8b949e" xml:space="preserve">    .                  .  +##%%%%+=+========----==%%%%%%%%%%%%%%%%%%####%*.     </text>
+<text x="20" y="371.2" font-size="9px" fill="#8b949e" xml:space="preserve">    .     .           .*#%%%%%%%%*====-----------%%%%%%%%%%%%%%%%%%%%%%%%%##*.  </text>
+<text x="20" y="381.6" font-size="9px" fill="#8b949e" xml:space="preserve">      .     .      :*#%%%%%#%%%%%%*----::::::::#%%%%@@%%%%%%%%%%%%%%%%%%%%%%%%: </text>
+<text x="20" y="392.0" font-size="9px" fill="#8b949e" xml:space="preserve">                 +#%%%%%%%%%%%%%%%%%*::::::::+%%%%@@@@@@@@@@%%%%%%%%%%%%%%%%%%%.</text>
+<text x="20" y="402.40000000000003" font-size="9px" fill="#8b949e" xml:space="preserve">           .   =#%%%%%%%%%%%%%%%%%%%%%+:::::#@@@@@@@%%%%%%%%%%%%%%%%%%%%%@@%%%%*</text>
+<text x="20" y="412.8" font-size="9px" fill="#8b949e" xml:space="preserve">              *%%%%%%%%%%%%%@@@@%%%%%%%%+:+@@@@@%%%%%%%%%%%%%%%%%%%%%%%%@@@%%%%%</text>
+<text x="20" y="423.2" font-size="9px" fill="#8b949e" xml:space="preserve">             -%%%%%%%%%%%%@@%%%%@@@@@@@@%%@%%%%%%%%%%%%%%%%%%%%%%%%%%%%%@@@%%%%%</text>
+<text x="20" y="433.6" font-size="9px" fill="#8b949e" xml:space="preserve">             %%%%%%%%%%%%%%%%%%%%%%%%%%%%##%%%%%%%%%%%%%%%%%%%%%%%@%%%%@@@@%%%%%</text>
+<text x="20" y="444.0" font-size="9px" fill="#8b949e" xml:space="preserve">      .     :%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%@%%%%@@@@%%%%%</text>
+<text x="20" y="454.40000000000003" font-size="9px" fill="#8b949e" xml:space="preserve">            =%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%@@@%@@@@@%%%%%</text>
+<text x="20" y="464.8" font-size="9px" fill="#8b949e" xml:space="preserve">   .   . .  +%@%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%@@@@@@@@@%%%%%</text>
+<text x="20" y="475.2" font-size="9px" fill="#8b949e" xml:space="preserve">            #%%@@%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%@@@@@@@@@%%%%%</text>
+<text x="520" y="45" xml:space="preserve"><tspan fill="#58a6ff">x@github </tspan><tspan fill="#484f58">───────────────────────────────────────────────</tspan></text>
+<text x="520" y="87" xml:space="preserve"><tspan fill="#ffa657">OS: </tspan><tspan fill="#484f58">............................................ </tspan><tspan fill="#c9d1d9">Windows</tspan></text>
+<text x="520" y="108" xml:space="preserve"><tspan fill="#ffa657">Uptime: </tspan><tspan fill="#484f58">.................... </tspan><tspan fill="#c9d1d9">26 years, 11 months, 2 days</tspan></text>
+<text x="520" y="129" xml:space="preserve"><tspan fill="#ffa657">Host: </tspan><tspan fill="#484f58">....................................... </tspan><tspan fill="#c9d1d9">Brodaverso</tspan></text>
+<text x="520" y="150" xml:space="preserve"><tspan fill="#ffa657">Kernel: </tspan><tspan fill="#484f58">........................... </tspan><tspan fill="#c9d1d9">Full Stack Developer</tspan></text>
+<text x="520" y="171" xml:space="preserve"><tspan fill="#ffa657">IDE: </tspan><tspan fill="#484f58">.............................. </tspan><tspan fill="#c9d1d9">Claude Code, VS Code</tspan></text>
+<text x="520" y="213" xml:space="preserve"><tspan fill="#ffa657">Languages.Programming: </tspan><tspan fill="#484f58">.. </tspan><tspan fill="#c9d1d9">TypeScript, JavaScript, Python</tspan></text>
+<text x="520" y="234" xml:space="preserve"><tspan fill="#ffa657">Languages.Real: </tspan><tspan fill="#484f58">....................... </tspan><tspan fill="#c9d1d9">Spanish, English</tspan></text>
+<text x="520" y="255" xml:space="preserve"><tspan fill="#ffa657">Hobbies: </tspan><tspan fill="#484f58">.......................................... </tspan><tspan fill="#c9d1d9">TODO</tspan></text>
+<text x="520" y="297" xml:space="preserve"><tspan fill="#58a6ff">─ Contact </tspan><tspan fill="#484f58">──────────────────────────────────────────────</tspan></text>
+<text x="520" y="318" xml:space="preserve"><tspan fill="#ffa657">Email: </tspan><tspan fill="#484f58">........................ </tspan><tspan fill="#c9d1d9">juanigarciadev@gmail.com</tspan></text>
+<text x="520" y="339" xml:space="preserve"><tspan fill="#ffa657">LinkedIn: </tspan><tspan fill="#484f58">...................................... </tspan><tspan fill="#c9d1d9">in/TODO</tspan></text>
+<text x="520" y="381" xml:space="preserve"><tspan fill="#58a6ff">─ GitHub Stats </tspan><tspan fill="#484f58">─────────────────────────────────────────</tspan></text>
+<text x="520" y="402" xml:space="preserve"><tspan fill="#ffa657">Repos: </tspan><tspan fill="#484f58">.... </tspan><tspan fill="#c9d1d9">1 {Contributed: 0}</tspan><tspan fill="#484f58"> | </tspan><tspan fill="#ffa657">Stars: </tspan><tspan fill="#484f58">.............. </tspan><tspan fill="#c9d1d9">0</tspan></text>
+<text x="520" y="423" xml:space="preserve"><tspan fill="#ffa657">Commits: </tspan><tspan fill="#484f58">................... </tspan><tspan fill="#c9d1d9">0</tspan><tspan fill="#484f58"> | </tspan><tspan fill="#ffa657">Followers: </tspan><tspan fill="#484f58">.......... </tspan><tspan fill="#c9d1d9">0</tspan></text>
+<text x="520" y="444" xml:space="preserve"><tspan fill="#ffa657">Lines of Code: </tspan><tspan fill="#c9d1d9">0</tspan><tspan fill="#484f58"> ( </tspan><tspan fill="#3fb950">0++</tspan><tspan fill="#484f58">, </tspan><tspan fill="#f85149">0--</tspan><tspan fill="#484f58"> )</tspan></text>
+</svg>
