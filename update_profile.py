@@ -68,11 +68,12 @@ TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("ACCESS_TOKEN") or ""
 PRIV_TOKEN = os.environ.get("ACCESS_TOKEN") or TOKEN
 
 
-def gh(url, payload=None, token=None):
+def gh(url, payload=None, token=None, method=None):
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode() if payload else None,
         headers={"Authorization": f"Bearer {token or TOKEN}", "Accept": "application/vnd.github+json"},
+        method=method,
     )
     with urllib.request.urlopen(req) as r:
         return r.status, json.loads(r.read() or "{}")
@@ -138,16 +139,32 @@ query($owner: String!, $name: String!, $id: ID!, $cursor: String) {
     defaultBranchRef { target { ... on Commit {
       history(first: 100, author: {id: $id}, after: $cursor) {
         pageInfo { hasNextPage endCursor }
-        nodes { additions deletions }
+        nodes { oid additions deletions }
       }
     } } }
   }
 }"""
 
 
+# generated / vendored files that shouldn't count as "my code"
+SKIP_DIRS = ("node_modules/", ".next/", "dist/", "build/", "out/", ".vercel/", "coverage/", "vendor/")
+SKIP_NAMES = ("package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "composer.lock", "poetry.lock", "Cargo.lock")
+SKIP_EXT = (".min.js", ".min.css", ".map", ".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf", ".woff", ".woff2", ".ttf", ".mp4", ".lock")
+BIG_COMMIT = 300  # only commits this large are inspected per-file (keeps API calls low)
+
+
+def skipped(path):
+    return path.endswith(SKIP_EXT) or path.rsplit("/", 1)[-1] in SKIP_NAMES or any(f"/{d}" in f"/{path}" for d in SKIP_DIRS)
+
+
+def generated_lines(repo, oid):
+    # shortcut: REST lists max 300 files per commit, upgrade by paginating if commits that big matter
+    _, c = gh(f"https://api.github.com/repos/{USER}/{repo}/commits/{oid}", token=PRIV_TOKEN, method="GET")
+    f = [x for x in c.get("files", []) if skipped(x["filename"])]
+    return sum(x["additions"] for x in f), sum(x["deletions"] for x in f)
+
+
 def loc(repo_names, user_id):
-    # ponytail: REST stats/contributors answers 202 forever to the Actions token,
-    # so walk own commits on the default branch via GraphQL instead
     add = rem = 0
     for name in repo_names:
         cursor = None
@@ -157,8 +174,16 @@ def loc(repo_names, user_id):
                 if ref is None:
                     break  # empty repo
                 h = ref["target"]["history"]
-                add += sum(n["additions"] for n in h["nodes"])
-                rem += sum(n["deletions"] for n in h["nodes"])
+                for n in h["nodes"]:
+                    a, d = n["additions"], n["deletions"]
+                    if a + d > BIG_COMMIT:
+                        try:
+                            ga, gd = generated_lines(name, n["oid"])
+                            a, d = a - ga, d - gd
+                        except Exception as e:
+                            print(f"files {name}@{n['oid'][:7]}: {e}")
+                    add += a
+                    rem += d
                 if not h["pageInfo"]["hasNextPage"]:
                     break
                 cursor = h["pageInfo"]["endCursor"]
@@ -240,6 +265,7 @@ def selfcheck():
     assert age(date(1989, 1, 15), date(2026, 7, 10)) == (37, 5, 25)
     assert age(date(2000, 3, 31), date(2026, 4, 1)) == (26, 0, 1)
     assert age(date(2000, 1, 1), date(2026, 1, 1)) == (26, 0, 0)
+    assert skipped("web/package-lock.json") and skipped("app/.next/x.js") and skipped("a/logo.svg") and not skipped("src/app.ts")
     assert len("".join(t for t, _ in kv("OS", "Linux, Windows"))) == W
 
 
