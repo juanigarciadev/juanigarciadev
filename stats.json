@@ -57,15 +57,20 @@
   },
   "juanigarciadev/portfolio": {
    "stars": 1,
-   "add": 5174,
-   "del": 2430
+   "add": 5272,
+   "del": 2440
   },
   "juanigarciadev/stickit": {
    "stars": 0,
    "add": 5124,
    "del": 112
+  },
+  "juanigarciadev/talis": {
+   "stars": 0,
+   "add": 25089,
+   "del": 5708
   }
  },
- "commits": 4898,
+ "commits": 4940,
  "contributed": 1
 }
